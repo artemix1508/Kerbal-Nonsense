@@ -1,0 +1,9 @@
+{
+    "NAME": "Kerbal Nonsense",
+    "URL": "https://github.com/artemix1508/Kerbal-Nonsense",
+    "DOWNLOAD": "https://github.com/artemix1508/Kerbal-Nonsense/releases",
+    "VERSION": "0.1.0",
+    "KSP_VERSION": "1.12.5",
+    "KSP_VERSION_MIN": "1.12.0",
+    "KSP_VERSION_MAX": "1.13.99"
+}

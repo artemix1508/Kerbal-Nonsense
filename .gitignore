@@ -1,0 +1,8 @@
+bin/
+obj/
+*.user
+.vs/
+*.suo
+GameData/KerbalNonsense/PluginData/
+GameData/KerbalNonsense/Plugins/
+dist/

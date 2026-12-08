@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>KerbalNonsense</AssemblyName>
+    <RootNamespace>KerbalNonsense</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <DebugType>portable</DebugType>
+    <!-- Set KSPRoot to your KSP 1.12.x install, e.g. in KerbalNonsense.csproj.user
+         or: dotnet build -p:KSPRoot="C:\Games\KSP" -->
+    <KSPRoot Condition="'$(KSPRoot)' == ''">$(MSBuildProjectDirectory)\..\KSP_Reference</KSPRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lets you build net472 without installing the .NET Framework targeting pack -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(KSPRoot)\KSP_x64_Data\Managed\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copies the DLL into <KSP>/GameData/KerbalNonsense/Plugins after a build (only if KSP is found) -->
+  <Target Name="DeployToGameData" AfterTargets="Build" Condition="Exists('$(KSPRoot)\GameData')">
+    <MakeDir Directories="$(KSPRoot)\GameData\KerbalNonsense\Plugins" />
+    <Copy SourceFiles="$(OutputPath)KerbalNonsense.dll" DestinationFolder="$(KSPRoot)\GameData\KerbalNonsense\Plugins" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\GameData\KerbalNonsense\KerbalNonsense.version"
+          DestinationFolder="$(KSPRoot)\GameData\KerbalNonsense"
+          Condition="Exists('$(MSBuildProjectDirectory)\GameData\KerbalNonsense\KerbalNonsense.version')" />
+  </Target>
+
+</Project>
